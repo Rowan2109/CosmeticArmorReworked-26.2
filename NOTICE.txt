@@ -1,0 +1,36 @@
+CosmeticArmorReworked for Minecraft 26.2 (NeoForge), version 26.2-1.0.1
+
+CosmeticArmorReworked is by zlainsama (https://github.com/zlainsama/CosmeticArmorReworked), based on
+the original Cosmetic Armor by dmillerw. It is licensed under the Minecraft Mod Public License 1.0.1,
+see LICENSE.txt. This modified copy stays under the same licence and its full source is available
+at no cost.
+
+This copy was ported from the master-neoforge branch (1.21.5, 1.21.5-v1-neoforge, commit b4ce07f) to
+Minecraft 26.2 and NeoForge 26.2.0.93 for the MC Warfare server. The mod id, config files, the
+saved data (world/players/data/<uuid>.cosarmor), the commands and the network channels keep their
+names.
+
+Changes from upstream:
+- Build: ModDevGradle 2.0.148 instead of NeoGradle, Java 25, Gradle 9.7.1. The jar signing step
+  was removed.
+- Renamed and moved Minecraft and NeoForge classes and methods: Identifier, GameRules.KEEP_INVENTORY,
+  command permission checks, ContainerUser in Container.startOpen/stopOpen, CraftingRecipe.assemble,
+  ClientPacketDistributor.sendToServer, KeyMapping.Category, FMLEnvironment.getDist(),
+  Minecraft.gui.screen()/setScreen(), getLeftPos()/getTopPos().
+- Saved data: items are written and read with ItemStack.CODEC (ItemStack.save and parse are gone).
+  The file layout is the same.
+- Screens: the 26.2 GUI render API (GuiGraphicsExtractor, extractBackground, extractLabels,
+  RenderPipelines.GUI_TEXTURED, MouseButtonEvent). Text colours now carry an alpha value.
+- Player rendering: the cosmetic items are swapped in around EntityRenderer.createRenderState for
+  players instead of PlayerRenderer.extractRenderState (PlayerRenderer is now AvatarRenderer).
+  This way the render state modifiers of other mods see the same armor as the vanilla layers.
+- pack.mcmeta uses min_format/max_format; neoforge.mods.toml uses type = "required" and also
+  requires Minecraft 26.2.
+
+26.2-1.0.1:
+- Real armour in wars (RealArmourInWars, common config CosArmorRealArmourInWars, default true): the
+  cosmetic slots are now synced per viewer. A viewer whose faction is in an accepted war with the
+  wearer's faction (Faction War's FactionWarApi.atWar, looked up by reflection) gets empty cosmetic
+  slots with nothing hidden for that wearer and so sees the real armour. Checked once a second, so a
+  war that starts or ends or a faction change takes effect within a second. Without Faction War, or
+  with the option off, everyone sees the cosmetic armor as before.
